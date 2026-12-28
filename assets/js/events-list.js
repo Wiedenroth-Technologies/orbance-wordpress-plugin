@@ -272,8 +272,16 @@
         );
       }).join('');
 
-      var popup = '<div class="orbance-map-popup"><h3>' + escapeHtml(v.name || '') + '</h3><ul>' + eventsHtml + '</ul></div>';
-      L.marker([lat, lng]).addTo(mapInstance).bindPopup(popup);
+      var venueName = v.name || '';
+      var popup = '<div class="orbance-map-popup"><h3>' + escapeHtml(venueName) + '</h3><ul>' + eventsHtml + '</ul></div>';
+      var markerOptions = {};
+
+      if (venueName) {
+        markerOptions.title = venueName;
+        markerOptions.alt = venueName;
+      }
+
+      L.marker([lat, lng], markerOptions).addTo(mapInstance).bindPopup(popup);
     });
 
     if (bounds.length === 1) {

@@ -17,6 +17,20 @@
   min-width: 0;
 }
 
+.orbance-catalog .screen-reader-text,
+.orbance-events-main .screen-reader-text {
+  border: 0;
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  word-wrap: normal !important;
+}
+
 .orbance-catalog *,
 .orbance-catalog *::before,
 .orbance-catalog *::after {
@@ -45,7 +59,7 @@
 .orbance-catalog-subtitle {
   margin: 0.35em 0 0;
   font-size: 1em;
-  opacity: 0.75;
+  color: #475569;
 }
 
 .orbance-catalog .orbance-catalog-grid {
@@ -144,8 +158,8 @@
   font-weight: 400;
   font-size: 0.875em;
   line-height: 1.4;
-  opacity: 0.75;
-  color: var(--orbance-primary, inherit);
+  /* Solid muted color instead of opacity (keeps ≥ 4.5:1 on white). */
+  color: #475569;
 }
 
 .orbance-catalog-events-heading {
@@ -164,6 +178,8 @@
   align-self: flex-start;
   width: 2.25rem;
   height: 2.25rem;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
   margin-top: 0.1em;
   padding: 0;
   font: inherit;
@@ -175,6 +191,12 @@
   border: 1px solid var(--orbance-primary, #d0d7de);
   border-radius: 999px;
   background: transparent;
+}
+
+.orbance-catalog button.orbance-catalog-filter-open:focus-visible,
+.orbance-events-main button.orbance-catalog-filter-open:focus-visible {
+  outline: 2px solid var(--orbance-primary, #2563eb);
+  outline-offset: 2px;
 }
 
 .orbance-catalog-filter-open-icon {
@@ -375,7 +397,7 @@ button.orbance-catalog-filter-open[hidden] {
 
 .orbance-catalog-ticket-time {
   font-size: 0.95em;
-  opacity: 0.8;
+  color: #475569;
 }
 
 .orbance-catalog-event-actions {
@@ -391,13 +413,22 @@ button.orbance-catalog-filter-open[hidden] {
 .orbance-catalog a.orbance-catalog-register:active {
   display: inline-block;
   padding: 0.55em 1.2em;
+  min-height: 2.25rem;
   border: 0;
   border-radius: 999px;
   font-weight: 600;
   text-decoration: none;
   text-decoration-line: none;
+  /* Secondary is contrast-normalized in PHP for white text (WCAG 1.4.3). */
   background: var(--orbance-secondary, var(--orbance-primary, #64748b));
   color: #fff;
+  box-sizing: border-box;
+}
+
+.orbance-catalog a.orbance-catalog-register:focus-visible {
+  outline: 2px solid #0f172a;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--orbance-secondary, #64748b) 55%, #fff);
 }
 
 .orbance-catalog-empty {
@@ -475,7 +506,7 @@ button.orbance-catalog-filter-open[hidden] {
 .orbance-catalog-dialog-text {
   margin: 0.2em 0 0;
   font-size: 0.9em;
-  opacity: 0.75;
+  color: #475569;
 }
 
 .orbance-catalog button.orbance-catalog-dialog-close,
@@ -525,9 +556,10 @@ button.orbance-catalog-filter-open[hidden] {
 
 .orbance-catalog button.orbance-catalog-dialog-close:focus-visible,
 .orbance-events-main button.orbance-catalog-dialog-close:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.55);
+  /* High-contrast focus: dark outline on white dialog chrome (≥ 3:1, WCAG 2.4.7 / 1.4.11). */
+  outline: 3px solid #0f172a;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 1px #fff;
 }
 
 .orbance-catalog-dialog-tabs {
@@ -546,15 +578,26 @@ button.orbance-catalog-filter-open[hidden] {
   border: 0;
   border-radius: 0.35rem;
   padding: 0.45em 0.6em;
+  min-height: 2.25rem;
   font: inherit;
   cursor: pointer;
   background: transparent;
   color: inherit;
 }
 
+.orbance-catalog-dialog-tab:focus-visible {
+  outline: 2px solid var(--orbance-primary, #2563eb);
+  outline-offset: 2px;
+}
+
 .orbance-catalog-dialog-tab.is-active {
   background: var(--orbance-primary, #2563eb);
   color: #fff;
+}
+
+.orbance-catalog-dialog-tab.is-active:focus-visible {
+  outline-color: #0f172a;
+  box-shadow: 0 0 0 2px #fff;
 }
 
 .orbance-catalog-dialog-panel {
@@ -591,7 +634,7 @@ fieldset.orbance-catalog-field {
 
 .orbance-catalog-field-hint {
   font-weight: 500;
-  opacity: 0.8;
+  color: #475569;
 }
 
 .orbance-catalog-field input,
@@ -678,12 +721,18 @@ fieldset.orbance-catalog-field {
 .orbance-catalog-tag-toggle {
   appearance: none;
   padding: 0.3em 0.7em;
+  min-height: 1.5rem;
   font: inherit;
   cursor: pointer;
   border: 1px solid var(--orbance-catalog-border, #d0d7de);
   border-radius: 999px;
   background: transparent;
   color: inherit;
+}
+
+.orbance-catalog-tag-toggle:focus-visible {
+  outline: 2px solid var(--orbance-primary, #2563eb);
+  outline-offset: 2px;
 }
 
 .orbance-catalog-tag-toggle.is-active,
@@ -706,6 +755,7 @@ fieldset.orbance-catalog-field {
   gap: 0.15em;
   width: 100%;
   padding: 0.75em 1em;
+  min-height: 2.75rem;
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -716,10 +766,20 @@ fieldset.orbance-catalog-field {
   color: inherit;
 }
 
+.orbance-catalog-sort-option:focus-visible {
+  outline: 2px solid var(--orbance-primary, #2563eb);
+  outline-offset: 2px;
+}
+
 .orbance-catalog-sort-option.is-active {
   background: var(--orbance-primary, #2563eb);
   border-color: var(--orbance-primary, #2563eb);
   color: #fff;
+}
+
+.orbance-catalog-sort-option.is-active:focus-visible {
+  outline-color: #0f172a;
+  box-shadow: 0 0 0 2px #fff;
 }
 
 .orbance-catalog-sort-title {
@@ -728,7 +788,11 @@ fieldset.orbance-catalog-field {
 
 .orbance-catalog-sort-hint {
   font-size: 0.85em;
-  opacity: 0.8;
+  color: #475569;
+}
+
+.orbance-catalog-sort-option.is-active .orbance-catalog-sort-hint {
+  color: #fff;
 }
 
 .orbance-catalog-dialog-footer {
@@ -747,6 +811,8 @@ fieldset.orbance-catalog-field {
   justify-content: center;
   width: 2.25rem;
   height: 2.25rem;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
   padding: 0;
   border: 0;
   border-radius: 0.4rem;
@@ -755,9 +821,15 @@ fieldset.orbance-catalog-field {
   cursor: pointer;
 }
 
+.orbance-catalog-dialog-reset:focus-visible {
+  outline: 2px solid var(--orbance-primary, #2563eb);
+  outline-offset: 2px;
+}
+
 .orbance-catalog-dialog-apply {
   appearance: none;
   padding: 0.55em 1.15em;
+  min-height: 2.25rem;
   border: 0;
   border-radius: 999px;
   font: inherit;
@@ -765,6 +837,11 @@ fieldset.orbance-catalog-field {
   cursor: pointer;
   background: var(--orbance-secondary, var(--orbance-primary, #2563eb));
   color: #fff;
+}
+
+.orbance-catalog-dialog-apply:focus-visible {
+  outline: 3px solid #0f172a;
+  outline-offset: 2px;
 }
 
 @media (max-width: 900px) {

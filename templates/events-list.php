@@ -90,6 +90,7 @@ get_header();
             <?php if (empty($events)) : ?>
                 <p class="orbance-empty"><?php esc_html_e('No events found.', 'orbance'); ?></p>
             <?php else : ?>
+                <div class="screen-reader-text" data-orbance-filter-status role="status" aria-live="polite" aria-atomic="true"></div>
                 <p class="orbance-empty orbance-events-filter-empty" hidden data-orbance-filter-empty>
                     <?php esc_html_e('No events match these filters.', 'orbance'); ?>
                 </p>
