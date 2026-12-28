@@ -107,6 +107,8 @@ if (!isset($filter_categories) || !is_array($filter_categories)) {
 
         <h3 class="orbance-catalog-events-heading" data-default-title="<?php echo esc_attr($events_title); ?>"><?php echo esc_html($events_title); ?></h3>
 
+        <div class="screen-reader-text" data-orbance-filter-status role="status" aria-live="polite" aria-atomic="true"></div>
+
         <p class="orbance-catalog-empty orbance-catalog-filter-empty" hidden data-orbance-filter-empty>
             <?php esc_html_e('No events match these filters.', 'orbance'); ?>
         </p>

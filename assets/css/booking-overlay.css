@@ -103,9 +103,10 @@
 }
 
 .orbance-booking-overlay button.orbance-booking-overlay__close:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 2px;
-    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.55);
+    /* High-contrast focus against white overlay chrome (≥ 3:1, WCAG 2.4.7 / 1.4.11). */
+    outline: 3px solid #0f172a;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 1px #fff;
 }
 
 .orbance-booking-overlay__close-cursor {

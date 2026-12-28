@@ -718,7 +718,11 @@ class Orbance_Plugin {
             'OrbanceCatalog',
             array(
                 'i18n' => array(
-                    'noMatch' => __('No events match these filters.', 'orbance'),
+                    'noMatch'       => __('No events match these filters.', 'orbance'),
+                    /* translators: %d: number of matching events */
+                    'resultsOne'    => __('1 event found.', 'orbance'),
+                    /* translators: %d: number of matching events */
+                    'resultsMany'   => __('%d events found.', 'orbance'),
                 ),
             )
         );
@@ -928,8 +932,8 @@ class Orbance_Plugin {
             $app_origin,
         ))));
 
-        $shop_base   = $this->get_shop_base_url();
-        $script_url  = $shop_base !== '' ? $shop_base . '/embed.js' : '';
+        $shop_base     = $this->get_shop_base_url();
+        $script_url    = $shop_base !== '' ? $shop_base . '/embed.js' : '';
         $script_handle = 'orbance-embed-runtime';
 
         if ($script_url !== '') {
@@ -954,7 +958,19 @@ class Orbance_Plugin {
         wp_localize_script($script_handle, 'OrbanceEmbed', array(
             'allowedOrigin'  => $iframe_origin !== '' ? $iframe_origin : $shop_origin,
             'allowedOrigins' => $allowed_origins,
+            'i18n'           => array(
+                'opensInNewTab' => __('(opens in a new tab)', 'orbance'),
+            ),
         ));
+
+        // Badge is injected by shop embed.js; enhance new-tab hints on the host page.
+        wp_enqueue_script(
+            'orbance-embed-a11y',
+            ORBANCE_URL . 'assets/js/embed-a11y.js',
+            array($script_handle),
+            ORBANCE_VERSION,
+            true
+        );
     }
 
     public function settings() {
@@ -987,6 +1003,10 @@ class Orbance_Plugin {
         if ($secondary === '') {
             $secondary = $primary;
         }
+
+        // Secondary is used as a solid button background with white text (catalog CTA).
+        // Darken light organizer custom colors until WCAG 1.4.3 AA (4.5:1) is met.
+        $secondary = Orbance_Format::ensure_contrast_with_white($secondary, 4.5);
 
         return array(
             'primary'   => $primary,
@@ -1175,6 +1195,70 @@ class Orbance_Plugin {
  * Datums-/Zeitformatierung für native Event-Seiten.
  */
 class Orbance_Format {
+
+    /**
+     * Darkens a hex color until white text on it meets the given contrast ratio.
+     * Colors that already pass are returned unchanged (hue preserved).
+     *
+     * @param string $hex       #rgb or #rrggbb
+     * @param float  $min_ratio WCAG contrast ratio (4.5 for normal text AA)
+     * @return string
+     */
+    public static function ensure_contrast_with_white($hex, $min_ratio = 4.5) {
+        $hex = is_string($hex) ? trim($hex) : '';
+
+        if ($hex === '' || !preg_match('/^#([a-fA-F0-9]{3}|[a-fA-F0-9]{6})$/', $hex)) {
+            return is_string($hex) ? $hex : '';
+        }
+
+        if (strlen($hex) === 4) {
+            $hex = '#' . $hex[1] . $hex[1] . $hex[2] . $hex[2] . $hex[3] . $hex[3];
+        }
+
+        $r = hexdec(substr($hex, 1, 2));
+        $g = hexdec(substr($hex, 3, 2));
+        $b = hexdec(substr($hex, 5, 2));
+
+        for ($step = 0; $step < 40; $step++) {
+            if (self::contrast_ratio_against_white($r, $g, $b) >= $min_ratio) {
+                return sprintf('#%02x%02x%02x', $r, $g, $b);
+            }
+
+            $r = (int) max(0, floor($r * 0.92));
+            $g = (int) max(0, floor($g * 0.92));
+            $b = (int) max(0, floor($b * 0.92));
+        }
+
+        return sprintf('#%02x%02x%02x', $r, $g, $b);
+    }
+
+    /**
+     * Relative luminance channel for sRGB (WCAG 2).
+     *
+     * @param float $channel 0–255
+     * @return float
+     */
+    private static function relative_luminance_channel($channel) {
+        $c = $channel / 255.0;
+
+        return $c <= 0.03928 ? $c / 12.92 : pow(($c + 0.055) / 1.055, 2.4);
+    }
+
+    /**
+     * Contrast ratio of an sRGB color against white.
+     *
+     * @param int $r
+     * @param int $g
+     * @param int $b
+     * @return float
+     */
+    private static function contrast_ratio_against_white($r, $g, $b) {
+        $l = (0.2126 * self::relative_luminance_channel($r))
+            + (0.7152 * self::relative_luminance_channel($g))
+            + (0.0722 * self::relative_luminance_channel($b));
+
+        return (1.0 + 0.05) / ($l + 0.05);
+    }
 
     /**
      * @param string $value API-String (YYYY-MM-DD oder YYYY-MM-DD HH:mm).

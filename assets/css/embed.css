@@ -132,10 +132,30 @@ body.orbance-embed-page main:not(.orbance-embed-main) {
     text-decoration-line: none !important;
 }
 
+.orbance-badge:focus-visible {
+    outline: 2px solid #0f172a;
+    outline-offset: 3px;
+}
+
 .orbance-badge span,
 .orbance-badge svg {
     text-decoration: none !important;
     border-bottom: 0 !important;
+}
+
+.orbance-embed-main .screen-reader-text,
+.orbance-embed-badge-wrap .screen-reader-text,
+[data-orbance-embed] .screen-reader-text {
+    border: 0;
+    clip: rect(1px, 1px, 1px, 1px);
+    clip-path: inset(50%);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+    word-wrap: normal !important;
 }
 
 .orbance-booking-shortcode--iframe .orbance-embed-iframe,

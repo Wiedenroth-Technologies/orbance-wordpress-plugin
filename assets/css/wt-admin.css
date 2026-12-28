@@ -27,7 +27,8 @@
 	--wt-info-soft: #ede9fe;
 	--wt-radius: 12px;
 	--wt-shadow: none;
-	--wt-focus: 0 0 0 3px rgba(91, 33, 182, 0.22);
+	/* Solid primary ring ≈ 8.98:1 on white (WCAG 2.4.7 / 1.4.11 ≥ 3:1). */
+	--wt-focus: 0 0 0 2px #ffffff, 0 0 0 5px #5b21b6;
 	--wt-space: 20px;
 	box-sizing: border-box;
 	max-width: none;

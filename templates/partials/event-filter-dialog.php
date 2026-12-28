@@ -27,12 +27,27 @@ if (!isset($filter_groups) || !is_array($filter_groups)) {
 if (!isset($filter_categories) || !is_array($filter_categories)) {
     $filter_categories = array();
 }
+
+$title_id        = $dialog_id . '-title';
+$tab_filter_id   = $dialog_id . '-tab-filter';
+$tab_sort_id     = $dialog_id . '-tab-sort';
+$panel_filter_id = $dialog_id . '-panel-filter';
+$panel_sort_id   = $dialog_id . '-panel-sort';
+$search_id       = $dialog_id . '-search';
+$venue_id        = $dialog_id . '-venue';
+$category_id     = $dialog_id . '-category';
+$date_from_id    = $dialog_id . '-date-from';
+$date_to_id      = $dialog_id . '-date-to';
 ?>
-<dialog class="orbance-catalog-dialog" id="<?php echo esc_attr($dialog_id); ?>">
+<dialog
+    class="orbance-catalog-dialog"
+    id="<?php echo esc_attr($dialog_id); ?>"
+    aria-labelledby="<?php echo esc_attr($title_id); ?>"
+>
     <form method="dialog" class="orbance-catalog-dialog-form" data-orbance-filter-form>
         <div class="orbance-catalog-dialog-head">
             <div>
-                <h4 class="orbance-catalog-dialog-title"><?php esc_html_e('Filters & sorting', 'orbance'); ?></h4>
+                <h4 class="orbance-catalog-dialog-title" id="<?php echo esc_attr($title_id); ?>"><?php esc_html_e('Filters & sorting', 'orbance'); ?></h4>
                 <p class="orbance-catalog-dialog-text"><?php esc_html_e('Filter and sort the event list.', 'orbance'); ?></p>
             </div>
             <button type="button" class="orbance-catalog-dialog-close" data-orbance-filter-close aria-label="<?php esc_attr_e('Close', 'orbance'); ?>">
@@ -42,25 +57,50 @@ if (!isset($filter_categories) || !is_array($filter_categories)) {
             </button>
         </div>
 
-        <div class="orbance-catalog-dialog-tabs" role="tablist">
-            <button type="button" class="orbance-catalog-dialog-tab is-active" role="tab" aria-selected="true" data-tab="filter">
+        <div class="orbance-catalog-dialog-tabs" role="tablist" aria-label="<?php esc_attr_e('Filters & sorting', 'orbance'); ?>">
+            <button
+                type="button"
+                class="orbance-catalog-dialog-tab is-active"
+                id="<?php echo esc_attr($tab_filter_id); ?>"
+                role="tab"
+                aria-selected="true"
+                aria-controls="<?php echo esc_attr($panel_filter_id); ?>"
+                tabindex="0"
+                data-tab="filter"
+            >
                 <?php esc_html_e('Filters', 'orbance'); ?>
             </button>
-            <button type="button" class="orbance-catalog-dialog-tab" role="tab" aria-selected="false" data-tab="sort">
+            <button
+                type="button"
+                class="orbance-catalog-dialog-tab"
+                id="<?php echo esc_attr($tab_sort_id); ?>"
+                role="tab"
+                aria-selected="false"
+                aria-controls="<?php echo esc_attr($panel_sort_id); ?>"
+                tabindex="-1"
+                data-tab="sort"
+            >
                 <?php esc_html_e('Sort', 'orbance'); ?>
             </button>
         </div>
 
-        <div class="orbance-catalog-dialog-panel is-active" data-panel="filter" role="tabpanel">
-            <label class="orbance-catalog-field">
-                <span class="orbance-catalog-field-label"><?php esc_html_e('Text search', 'orbance'); ?></span>
-                <input type="search" name="search" autocomplete="off" placeholder="<?php esc_attr_e('Event name …', 'orbance'); ?>" />
-            </label>
+        <div
+            class="orbance-catalog-dialog-panel is-active"
+            id="<?php echo esc_attr($panel_filter_id); ?>"
+            data-panel="filter"
+            role="tabpanel"
+            aria-labelledby="<?php echo esc_attr($tab_filter_id); ?>"
+            tabindex="0"
+        >
+            <div class="orbance-catalog-field">
+                <label class="orbance-catalog-field-label" for="<?php echo esc_attr($search_id); ?>"><?php esc_html_e('Text search', 'orbance'); ?></label>
+                <input type="search" id="<?php echo esc_attr($search_id); ?>" name="search" autocomplete="off" placeholder="<?php esc_attr_e('Event name …', 'orbance'); ?>" />
+            </div>
 
             <?php if (!empty($filter_venues)) : ?>
-                <label class="orbance-catalog-field">
-                    <span class="orbance-catalog-field-label"><?php esc_html_e('Event venue', 'orbance'); ?></span>
-                    <select name="venue">
+                <div class="orbance-catalog-field">
+                    <label class="orbance-catalog-field-label" for="<?php echo esc_attr($venue_id); ?>"><?php esc_html_e('Event venue', 'orbance'); ?></label>
+                    <select id="<?php echo esc_attr($venue_id); ?>" name="venue">
                         <option value=""><?php esc_html_e('All venues', 'orbance'); ?></option>
                         <?php foreach ($filter_venues as $venue) : ?>
                             <?php
@@ -73,31 +113,31 @@ if (!isset($filter_categories) || !is_array($filter_categories)) {
                             </option>
                         <?php endforeach; ?>
                     </select>
-                </label>
+                </div>
             <?php endif; ?>
 
             <fieldset class="orbance-catalog-field">
                 <legend class="orbance-catalog-field-label"><?php esc_html_e('Event date', 'orbance'); ?></legend>
                 <div class="orbance-catalog-dates">
-                    <label class="orbance-catalog-field">
-                        <span class="orbance-catalog-field-hint"><?php esc_html_e('From', 'orbance'); ?></span>
+                    <div class="orbance-catalog-field">
+                        <label class="orbance-catalog-field-hint" for="<?php echo esc_attr($date_from_id); ?>"><?php esc_html_e('From', 'orbance'); ?></label>
                         <span class="orbance-catalog-date-control">
-                            <input type="date" name="date_from" />
+                            <input type="date" id="<?php echo esc_attr($date_from_id); ?>" name="date_from" />
                         </span>
-                    </label>
-                    <label class="orbance-catalog-field">
-                        <span class="orbance-catalog-field-hint"><?php esc_html_e('To', 'orbance'); ?></span>
+                    </div>
+                    <div class="orbance-catalog-field">
+                        <label class="orbance-catalog-field-hint" for="<?php echo esc_attr($date_to_id); ?>"><?php esc_html_e('To', 'orbance'); ?></label>
                         <span class="orbance-catalog-date-control">
-                            <input type="date" name="date_to" />
+                            <input type="date" id="<?php echo esc_attr($date_to_id); ?>" name="date_to" />
                         </span>
-                    </label>
+                    </div>
                 </div>
             </fieldset>
 
             <?php if (!empty($filter_categories)) : ?>
-                <label class="orbance-catalog-field">
-                    <span class="orbance-catalog-field-label"><?php esc_html_e('Category', 'orbance'); ?></span>
-                    <select name="category">
+                <div class="orbance-catalog-field">
+                    <label class="orbance-catalog-field-label" for="<?php echo esc_attr($category_id); ?>"><?php esc_html_e('Category', 'orbance'); ?></label>
+                    <select id="<?php echo esc_attr($category_id); ?>" name="category">
                         <option value=""><?php esc_html_e('All categories', 'orbance'); ?></option>
                         <?php foreach ($filter_categories as $category) : ?>
                             <?php
@@ -110,7 +150,7 @@ if (!isset($filter_categories) || !is_array($filter_categories)) {
                             </option>
                         <?php endforeach; ?>
                     </select>
-                </label>
+                </div>
             <?php endif; ?>
 
             <?php foreach ($filter_groups as $group) : ?>
@@ -119,14 +159,17 @@ if (!isset($filter_categories) || !is_array($filter_categories)) {
                     continue;
                 }
 
-                $group_id   = (string) $group['id'];
-                $group_name = isset($group['name']) ? (string) $group['name'] : $group_id;
-                $mode       = isset($group['selection_mode']) ? (string) $group['selection_mode'] : 'multi';
+                $group_id        = (string) $group['id'];
+                $group_name      = isset($group['name']) ? (string) $group['name'] : $group_id;
+                $mode            = isset($group['selection_mode']) ? (string) $group['selection_mode'] : 'multi';
+                $group_id_slug   = sanitize_html_class($group_id);
+                $tag_select_id   = $dialog_id . '-tag-' . $group_id_slug;
+                $tag_label_id    = $dialog_id . '-tag-label-' . $group_id_slug;
                 ?>
                 <div class="orbance-catalog-field" data-tag-group="<?php echo esc_attr($group_id); ?>" data-selection="<?php echo esc_attr($mode); ?>">
-                    <span class="orbance-catalog-field-label"><?php echo esc_html($group_name); ?></span>
                     <?php if ($mode === 'single') : ?>
-                        <select name="tag_<?php echo esc_attr($group_id); ?>">
+                        <label class="orbance-catalog-field-label" for="<?php echo esc_attr($tag_select_id); ?>"><?php echo esc_html($group_name); ?></label>
+                        <select id="<?php echo esc_attr($tag_select_id); ?>" name="tag_<?php echo esc_attr($group_id); ?>">
                             <option value=""><?php esc_html_e('All', 'orbance'); ?></option>
                             <?php foreach ($group['tags'] as $tag) : ?>
                                 <?php
@@ -140,7 +183,8 @@ if (!isset($filter_categories) || !is_array($filter_categories)) {
                             <?php endforeach; ?>
                         </select>
                     <?php else : ?>
-                        <div class="orbance-catalog-tag-toggles">
+                        <span class="orbance-catalog-field-label" id="<?php echo esc_attr($tag_label_id); ?>"><?php echo esc_html($group_name); ?></span>
+                        <div class="orbance-catalog-tag-toggles" role="group" aria-labelledby="<?php echo esc_attr($tag_label_id); ?>">
                             <?php foreach ($group['tags'] as $tag) : ?>
                                 <?php
                                 if (!is_array($tag) || empty($tag['id']) || empty($tag['name'])) {
@@ -162,7 +206,15 @@ if (!isset($filter_categories) || !is_array($filter_categories)) {
             <?php endforeach; ?>
         </div>
 
-        <div class="orbance-catalog-dialog-panel" data-panel="sort" role="tabpanel" hidden>
+        <div
+            class="orbance-catalog-dialog-panel"
+            id="<?php echo esc_attr($panel_sort_id); ?>"
+            data-panel="sort"
+            role="tabpanel"
+            aria-labelledby="<?php echo esc_attr($tab_sort_id); ?>"
+            tabindex="0"
+            hidden
+        >
             <div class="orbance-catalog-sort" role="radiogroup" aria-label="<?php esc_attr_e('Sort order', 'orbance'); ?>">
                 <button type="button" class="orbance-catalog-sort-option is-active" data-sort="date" role="radio" aria-checked="true">
                     <span class="orbance-catalog-sort-title"><?php esc_html_e('By date', 'orbance'); ?></span>

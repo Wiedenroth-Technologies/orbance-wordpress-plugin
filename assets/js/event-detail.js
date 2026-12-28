@@ -17,5 +17,12 @@
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(map);
 
-  L.marker([lat, lng]).addTo(map).bindPopup(label);
+  var markerOptions = {};
+
+  if (label) {
+    markerOptions.title = label;
+    markerOptions.alt = label;
+  }
+
+  L.marker([lat, lng], markerOptions).addTo(map).bindPopup(label);
 })();

@@ -908,6 +908,15 @@ msgstr ""
 msgid "No events match these filters."
 msgstr ""
 
+#: includes/class-orbance-plugin.php
+msgid "1 event found."
+msgstr ""
+
+#: includes/class-orbance-plugin.php
+msgid "%d events found."
+msgstr ""
+
+
 #: includes/class-orbance-settings.php:613
 msgid "No privacy policy found."
 msgstr ""

@@ -114,8 +114,114 @@
         var tabs = root.querySelectorAll('.orbance-catalog-dialog-tab');
         var panels = root.querySelectorAll('.orbance-catalog-dialog-panel');
         var sortOptions = root.querySelectorAll('.orbance-catalog-sort-option');
+        var statusEl = root.querySelector('[data-orbance-filter-status]');
         var applied = emptyState();
         var selectedCategory = '';
+        var announceTimer = null;
+        var hasAnnounced = false;
+
+        function i18n() {
+            return (window.OrbanceCatalog && window.OrbanceCatalog.i18n) || {};
+        }
+
+        function announceResults(visible) {
+            if (!statusEl) {
+                return;
+            }
+
+            var strings = i18n();
+            var message;
+
+            if (visible <= 0) {
+                message = strings.noMatch || 'No events match these filters.';
+            } else if (visible === 1) {
+                message = strings.resultsOne || '1 event found.';
+            } else {
+                message = String(strings.resultsMany || '%d events found.').replace(
+                    '%d',
+                    String(visible)
+                );
+            }
+
+            // Skip the initial paint so screen readers are not interrupted on page load.
+            if (!hasAnnounced) {
+                hasAnnounced = true;
+                statusEl.textContent = '';
+                return;
+            }
+
+            if (announceTimer) {
+                window.clearTimeout(announceTimer);
+            }
+
+            // Clear then set so polite live regions re-announce identical counts.
+            statusEl.textContent = '';
+            announceTimer = window.setTimeout(function () {
+                statusEl.textContent = message;
+            }, 50);
+        }
+
+        function activateDialogTab(tab, options) {
+            options = options || {};
+
+            if (!tab) {
+                return;
+            }
+
+            var name = tab.getAttribute('data-tab');
+
+            Array.prototype.forEach.call(tabs, function (other) {
+                var on = other === tab;
+                other.classList.toggle('is-active', on);
+                other.setAttribute('aria-selected', on ? 'true' : 'false');
+                other.setAttribute('tabindex', on ? '0' : '-1');
+            });
+
+            Array.prototype.forEach.call(panels, function (panel) {
+                var on = panel.getAttribute('data-panel') === name;
+                panel.classList.toggle('is-active', on);
+                panel.hidden = !on;
+            });
+
+            if (options.focusTab) {
+                tab.focus();
+            }
+        }
+
+        function dialogTabIndex(tab) {
+            for (var i = 0; i < tabs.length; i += 1) {
+                if (tabs[i] === tab) {
+                    return i;
+                }
+            }
+
+            return -1;
+        }
+
+        function onDialogTabKeydown(event) {
+            var tab = event.currentTarget;
+            var current = dialogTabIndex(tab);
+            var next = current;
+
+            if (current < 0) {
+                return;
+            }
+
+            if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+                next = (current + 1) % tabs.length;
+            } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+                next = (current - 1 + tabs.length) % tabs.length;
+            } else if (event.key === 'Home') {
+                next = 0;
+            } else if (event.key === 'End') {
+                next = tabs.length - 1;
+            } else {
+                return;
+            }
+
+            event.preventDefault();
+            activateDialogTab(tabs[next], { focusTab: true });
+        }
 
         function selectedCategoryKey() {
             var active = root.querySelector('.orbance-catalog-card[aria-pressed="true"]');
@@ -371,6 +477,7 @@
             }
 
             updateHeading();
+            announceResults(visible);
         }
 
         function openDialog() {
@@ -417,20 +524,9 @@
 
         Array.prototype.forEach.call(tabs, function (tab) {
             tab.addEventListener('click', function () {
-                var name = tab.getAttribute('data-tab');
-
-                Array.prototype.forEach.call(tabs, function (other) {
-                    var on = other === tab;
-                    other.classList.toggle('is-active', on);
-                    other.setAttribute('aria-selected', on ? 'true' : 'false');
-                });
-
-                Array.prototype.forEach.call(panels, function (panel) {
-                    var on = panel.getAttribute('data-panel') === name;
-                    panel.classList.toggle('is-active', on);
-                    panel.hidden = !on;
-                });
+                activateDialogTab(tab);
             });
+            tab.addEventListener('keydown', onDialogTabKeydown);
         });
 
         Array.prototype.forEach.call(sortOptions, function (btn) {
