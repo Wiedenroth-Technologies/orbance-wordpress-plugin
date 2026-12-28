@@ -1,0 +1,1057 @@
+/* Orbance native Events pages */
+
+.orbance-events-main,
+.orbance-event-main,
+.orbance-booking-overlay-shell,
+.orbance-booking-inline-main,
+.orbance-booking-legacy-main {
+  box-sizing: border-box;
+  /* 16px-Basis, unabhängig vom Theme. Überschreiben z. B. mit font-size: 18px !important; */
+  font-size: 16px;
+}
+
+/* Visually hidden, for screen readers (Themes ohne .screen-reader-text). */
+.orbance-events-main .screen-reader-text,
+.orbance-event-main .screen-reader-text,
+.orbance-booking-overlay-shell .screen-reader-text,
+.orbance-booking-legacy-main .screen-reader-text,
+.orbance-booking-shortcode .screen-reader-text {
+  border: 0;
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  word-wrap: normal !important;
+}
+
+.orbance-tab:focus-visible,
+.orbance-event-card-link:focus-visible,
+.orbance-btn:focus-visible,
+.orbance-cal-nav:focus-visible,
+.orbance-cal-mode:focus-visible,
+.orbance-cal-event:focus-visible,
+.orbance-cal-list-item a:focus-visible,
+.orbance-breadcrumb a:focus-visible,
+.orbance-map-popup a:focus-visible,
+.orbance-events-main .orbance-catalog-filter-open:focus-visible {
+  outline: 2px solid var(--orbance-primary, #2563eb);
+  outline-offset: 2px;
+}
+
+.orbance-tab.is-active:focus-visible,
+.orbance-btn-primary:focus-visible,
+.orbance-cal-mode.is-active:focus-visible {
+  outline-color: #fff;
+  box-shadow: 0 0 0 4px var(--orbance-primary, #2563eb);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbance-events-main *:not(.orbance-spinner),
+  .orbance-event-main *:not(.orbance-spinner),
+  .orbance-booking-legacy-main *:not(.orbance-spinner) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.orbance-events-main *,
+.orbance-event-main * {
+  box-sizing: border-box;
+}
+
+.orbance-events-wrap {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.orbance-events-header {
+  margin-bottom: 1.75rem;
+}
+
+.orbance-events-main h1.orbance-events-title,
+.orbance-events-main .orbance-events-title {
+  font-size: clamp(1.5em, 2.8vw, 2em);
+  font-weight: 700;
+  margin: 0 0 0.375em;
+  line-height: 1.2;
+  font-family: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.orbance-events-subtitle {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.9375em;
+  line-height: 1.5;
+}
+
+/* Tabs – Pill-Stil wie im Ticket-Shop */
+.orbance-tabs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.orbance-tabs-row .orbance-tabs {
+  margin-bottom: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.orbance-events-main button.orbance-catalog-filter-open {
+  margin-top: 0;
+  align-self: center;
+}
+
+.orbance-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-bottom: 1.75rem;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.orbance-tab {
+  appearance: none;
+  background: #fff;
+  border: 1.5px solid var(--orbance-primary, #2563eb);
+  border-radius: 0.5rem;
+  padding: 0.5rem 1.125rem;
+  font-size: 0.9375em;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--orbance-primary, #2563eb);
+  cursor: pointer;
+  margin: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.orbance-tab:hover {
+  background: color-mix(in srgb, var(--orbance-primary, #2563eb) 8%, #fff);
+}
+
+.orbance-tab.is-active {
+  background: var(--orbance-primary, #2563eb);
+  border-color: var(--orbance-primary, #2563eb);
+  color: #fff;
+}
+
+.orbance-tab-panel {
+  margin: 0;
+}
+
+.orbance-tab-panel[hidden] {
+  display: none !important;
+}
+
+/* Event grid */
+.orbance-events-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .orbance-events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.375rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .orbance-events-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.orbance-event-card[hidden],
+.orbance-events-grid[hidden] {
+  display: none !important;
+}
+
+.orbance-events-filter-empty {
+  margin: 0 0 1rem;
+}
+
+.orbance-event-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #fff;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+  height: 100%;
+}
+
+.orbance-event-card:hover {
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.07);
+  border-color: #cbd5e1;
+}
+
+.orbance-event-card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.orbance-event-card-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #f1f5f9;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.orbance-event-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.orbance-event-card-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #e2e8f0, #f8fafc);
+}
+
+.orbance-event-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.25rem;
+  padding: 0.875rem 1rem 1rem;
+}
+
+.orbance-event-card-title {
+  font-size: 1em;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.35;
+  color: #0f172a;
+}
+
+.orbance-event-card-description {
+  font-size: 0.875em;
+  line-height: 1.45;
+  color: #64748b;
+}
+
+.orbance-event-card-description > *:first-child {
+  margin-top: 0;
+}
+
+.orbance-event-card-description > *:last-child {
+  margin-bottom: 0;
+}
+
+.orbance-event-card-description p {
+  margin: 0 0 0.35em;
+}
+
+.orbance-event-meta {
+  margin: 0;
+  font-size: 0.875em;
+  line-height: 1.45;
+  color: #64748b;
+}
+
+.orbance-event-venue {
+  margin-top: auto;
+  padding-top: 0.375rem;
+}
+
+.orbance-empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: #64748b;
+}
+
+.orbance-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  text-align: center;
+  padding: 2.5rem 1.25rem;
+  min-height: min(420px, 50vh);
+  color: #64748b;
+  font-size: 0.9375em;
+}
+
+.orbance-loading-text {
+  margin: 0;
+}
+
+.orbance-spinner {
+  display: block;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  border: 2.5px solid #e2e8f0;
+  border-top-color: var(--orbance-primary, #2563eb);
+  border-radius: 50%;
+  animation: orbance-spin 0.7s linear infinite;
+}
+
+@keyframes orbance-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbance-spinner {
+    animation: none !important;
+    border-top-color: #e2e8f0;
+    border-right-color: var(--orbance-primary, #2563eb);
+  }
+}
+
+/* Map */
+.orbance-map {
+  height: min(420px, 60vh);
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.orbance-map--venue {
+  margin-top: 0.875rem;
+}
+
+.orbance-map-popup h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1em;
+}
+
+.orbance-map-popup ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.orbance-map-popup li + li {
+  margin-top: 0.375rem;
+}
+
+.orbance-map-popup a {
+  color: var(--orbance-primary, #2563eb);
+}
+
+/* Calendar */
+.orbance-calendar-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 0.875rem;
+}
+
+.orbance-cal-nav {
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.375rem;
+  background: #fff;
+  cursor: pointer;
+  font-size: 1.125em;
+  line-height: 1;
+}
+
+.orbance-cal-label {
+  flex: 1;
+  text-align: center;
+  font-weight: 600;
+  min-width: 9rem;
+  font-size: 0.9375em;
+}
+
+.orbance-cal-modes {
+  display: flex;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.375rem;
+  overflow: hidden;
+}
+
+.orbance-cal-mode {
+  border: none;
+  background: #fff;
+  padding: 0.5rem 0.875rem;
+  min-height: 2.75rem;
+  font-size: 0.8125em;
+  cursor: pointer;
+}
+
+.orbance-cal-mode.is-active {
+  background: var(--orbance-primary, #2563eb);
+  color: #fff;
+}
+
+.orbance-calendar {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #fff;
+}
+
+.orbance-cal-month {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.orbance-cal-weekday {
+  padding: 0.5rem 0.25rem;
+  text-align: center;
+  font-size: 0.75em;
+  font-weight: 600;
+  color: #64748b;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.orbance-cal-day {
+  min-height: 5rem;
+  border-right: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f1f5f9;
+  padding: 0.3125rem;
+  font-size: 0.8125em;
+}
+
+.orbance-cal-day:nth-child(7n) {
+  border-right: none;
+}
+
+.orbance-cal-day.is-other-month {
+  background: #fafafa;
+  color: #94a3b8;
+}
+
+.orbance-cal-day.is-today .orbance-cal-day-num {
+  background: var(--orbance-primary, #2563eb);
+  color: #fff;
+  border-radius: 999px;
+  width: 1.375rem;
+  height: 1.375rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbance-cal-day-num {
+  font-weight: 600;
+  margin-bottom: 0.1875rem;
+  display: block;
+  font-size: 0.8125em;
+}
+
+.orbance-cal-event {
+  display: flex;
+  align-items: center;
+  margin-top: 0.1875rem;
+  padding: 0.25rem 0.375rem;
+  min-height: 1.5rem;
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, var(--orbance-primary, #2563eb) 14%, transparent);
+  color: #0f172a;
+  text-decoration: none;
+  font-size: 0.75em;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.orbance-cal-week,
+.orbance-cal-day-view {
+  padding: 0.875rem 1rem;
+}
+
+.orbance-cal-list-item {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.orbance-cal-list-item a {
+  color: var(--orbance-primary, #2563eb);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* Event detail */
+.orbance-event-hero {
+  position: relative;
+  min-height: var(--orbance-hero-min-height, 320px);
+  display: block;
+  color: #fff;
+  margin-bottom: 0;
+  width: 100%;
+}
+
+.orbance-event-hero--align-left .orbance-event-hero-inner {
+  text-align: left;
+}
+
+.orbance-event-hero--align-center .orbance-event-hero-inner {
+  text-align: center;
+}
+
+.orbance-event-hero--align-center .orbance-breadcrumb {
+  justify-content: center;
+}
+
+.orbance-event-hero-img,
+.orbance-event-hero-placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.orbance-event-hero-placeholder {
+  background: #334155;
+}
+
+.orbance-event-hero-overlay {
+  position: absolute;
+  inset: 0;
+  /* Stärkerer Scrim für WCAG-Kontrast von weißem Text auf hellen Bannern. */
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.55) 45%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+}
+
+.orbance-event-hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  min-height: var(--orbance-hero-min-height, 320px);
+  box-sizing: border-box;
+}
+
+.orbance-event-hero-inner {
+  width: 100%;
+  max-width: 72rem;
+  padding: 3rem 1.25rem 1.75rem;
+  box-sizing: border-box;
+}
+
+/* Linksbündig: bündig mit Seiteninhalt, nicht als schmaler Flex-Block zentriert */
+.orbance-event-hero-inner--left {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+
+.orbance-event-hero-inner--center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.orbance-event-hero-inner--center .orbance-breadcrumb {
+  justify-content: center;
+}
+
+.orbance-event-title,
+.orbance-event-dates {
+  text-align: inherit;
+}
+
+.orbance-event-main h1,
+.orbance-event-main h2,
+.orbance-event-main h3 {
+  font-family: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.orbance-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25em;
+  font-size: 0.875em;
+  line-height: 1.4;
+  margin-bottom: 0.75em;
+  opacity: 0.9;
+}
+
+.orbance-event-hero,
+.orbance-event-hero .orbance-event-title,
+.orbance-event-hero .orbance-event-dates,
+.orbance-event-hero .orbance-breadcrumb,
+.orbance-event-hero .orbance-breadcrumb a,
+.orbance-event-hero .orbance-breadcrumb a:link,
+.orbance-event-hero .orbance-breadcrumb a:visited,
+.orbance-event-hero .orbance-breadcrumb a:hover,
+.orbance-event-hero .orbance-breadcrumb a:focus,
+.orbance-event-hero .orbance-breadcrumb a:active {
+  color: #fff !important;
+}
+
+.orbance-breadcrumb a {
+  color: #fff;
+  font-size: inherit;
+  text-decoration: none;
+}
+
+.orbance-breadcrumb a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.orbance-event-main h1.orbance-event-title,
+.orbance-event-main .orbance-event-title,
+.orbance-booking-inline-main h1.orbance-event-title,
+.orbance-booking-inline-main .orbance-event-title {
+  font-size: clamp(1.75em, 4vw, 2.5em);
+  font-weight: 700;
+  margin: 0 0 0.4em;
+  line-height: 1.15;
+  font-family: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+@media (max-width: 640px) {
+  .orbance-booking-inline-main h1.orbance-event-title,
+  .orbance-booking-inline-main .orbance-event-title {
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+}
+
+.orbance-event-main .orbance-event-dates {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 1.0625em;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.orbance-event-body {
+  padding-top: 2rem;
+}
+
+.orbance-event-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+@media (min-width: 900px) {
+  .orbance-event-layout {
+    grid-template-columns: 1fr 300px;
+    gap: 2rem;
+  }
+}
+
+.orbance-event-section {
+  margin-bottom: 1.75rem;
+}
+
+.orbance-event-main .orbance-event-section > h2 {
+  font-size: 1.25em;
+  font-weight: 650;
+  line-height: 1.3;
+  margin: 0 0 0.75em;
+}
+
+.orbance-event-main .orbance-booking-card-head > h2 {
+  font-size: 1.25em;
+  font-weight: 650;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.orbance-event-description {
+  font-size: 1em;
+  line-height: 1.65;
+  color: #334155;
+}
+
+.orbance-event-main .orbance-event-description h2 {
+  font-size: 1.2em;
+  font-weight: 650;
+  line-height: 1.3;
+  margin: 1.25em 0 0.5em;
+}
+
+.orbance-event-main .orbance-event-description h3 {
+  font-size: 1.1em;
+  font-weight: 650;
+  line-height: 1.35;
+  margin: 1.1em 0 0.4em;
+}
+
+.orbance-event-main .orbance-event-description p {
+  font-size: 1em;
+  margin: 0 0 0.85em;
+}
+
+.orbance-event-main .orbance-event-description p:last-child {
+  margin-bottom: 0;
+}
+
+.orbance-sessions-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.orbance-sessions-list li {
+  padding: 0.625rem 0;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.orbance-booking-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 1.125rem;
+  background: #fff;
+  position: sticky;
+  top: 1.25rem;
+}
+
+.orbance-booking-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 0 0.75em;
+}
+
+.orbance-booking-card-head h2,
+.orbance-booking-card h2 {
+  font-size: 1.25em;
+  font-weight: 650;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.orbance-tiers-list {
+  list-style: none;
+  margin: 0 0 0.875rem;
+  padding: 0;
+}
+
+.orbance-tiers-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.4375rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.orbance-tiers-list li.is-unavailable {
+  opacity: 0.6;
+}
+
+.orbance-tier-name {
+  flex: 1;
+  font-weight: 500;
+}
+
+.orbance-tier-price {
+  font-weight: 600;
+}
+
+.orbance-tier-soldout {
+  font-size: 0.75em;
+  color: #dc2626;
+}
+
+.orbance-tier-remaining {
+  flex-basis: 100%;
+  font-size: 0.75em;
+  color: #475569;
+}
+
+.orbance-availability-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.35em 0.65em;
+  border-radius: 999px;
+  font-size: 0.75em;
+  font-weight: 600;
+  line-height: 1.2;
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.orbance-availability-badge-icon {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.orbance-availability-badge-icon svg {
+  display: block;
+  width: 0.875em;
+  height: 0.875em;
+}
+
+.orbance-availability-badge--soldout {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.orbance-availability-badge--media {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  background: rgba(15, 23, 42, 0.78);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.18);
+}
+
+.orbance-availability-badge--media.orbance-availability-badge--soldout {
+  background: #b91c1c;
+  color: #fff;
+}
+
+.orbance-map-popup .orbance-availability-badge,
+.orbance-cal-list-item .orbance-availability-badge {
+  margin-left: 0.35em;
+  vertical-align: middle;
+}
+
+.orbance-cal-event.is-sold-out {
+  opacity: 0.7;
+}
+
+.orbance-btn {
+  display: block;
+  text-align: center;
+  padding: 0.75rem 1.125rem;
+  min-height: 2.75rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.9375em;
+  text-decoration: none;
+  transition: opacity 0.15s;
+  box-sizing: border-box;
+}
+
+.orbance-btn-primary {
+  background: var(--orbance-primary, #2563eb);
+  color: #fff;
+}
+
+.orbance-btn-primary:hover {
+  opacity: 0.92;
+  color: #fff;
+}
+
+.orbance-event-venue-section {
+  width: 100%;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+.orbance-event-venue-section .orbance-venue-card {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .orbance-event-venue-section .orbance-venue-card {
+    min-height: 280px;
+  }
+
+  .orbance-event-venue-section .orbance-venue-card-map {
+    min-height: 280px;
+  }
+
+  .orbance-event-venue-section .orbance-venue-card-map .orbance-map--venue-inline {
+    min-height: 280px;
+  }
+}
+
+.orbance-venue-address {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.9375em;
+  line-height: 1.5;
+}
+
+.orbance-venue-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #fff;
+}
+
+@media (min-width: 768px) {
+  .orbance-venue-card {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    min-height: 240px;
+  }
+}
+
+.orbance-venue-card-map {
+  min-height: 220px;
+  background: #f1f5f9;
+}
+
+.orbance-venue-card-map .orbance-map--venue-inline {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  border: none;
+  border-radius: 0;
+}
+
+.orbance-venue-card-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 1.25rem 1.375rem;
+}
+
+.orbance-venue-card-info .orbance-venue-name {
+  font-size: 1.125em;
+  font-weight: 650;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.orbance-venue-card-info .orbance-venue-address + .orbance-venue-address {
+  margin-top: -0.125rem;
+}
+
+@media (max-width: 767px) {
+  .orbance-venue-card-info {
+    border-top: 1px solid #e2e8f0;
+  }
+}
+
+.orbance-venue-card--no-map {
+  grid-template-columns: 1fr;
+}
+
+.orbance-venue-card--no-map .orbance-venue-card-info {
+  border-top: none;
+}
+
+/* Legacy-Buchungshinweis */
+.orbance-booking-legacy-wrap {
+  max-width: 36rem;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.orbance-legacy-booking-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+.orbance-legacy-booking-card__header {
+  padding: 1.5rem 1.5rem 0.75rem;
+}
+
+.orbance-legacy-booking-card__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.125em;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #0f172a;
+}
+
+.orbance-legacy-booking-card__lead {
+  margin: 0;
+  font-size: 0.9375em;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+.orbance-legacy-booking-card__body {
+  padding: 0.75rem 1.5rem 1.5rem;
+}
+
+.orbance-legacy-booking-card__hint {
+  margin: 0 0 1rem;
+  font-size: 0.875em;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+.orbance-legacy-booking-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+@media (min-width: 480px) {
+  .orbance-legacy-booking-card__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+.orbance-legacy-booking-card__footnote {
+  margin: 1rem 0 0;
+  font-size: 0.75em;
+  line-height: 1.45;
+  color: #94a3b8;
+}
+
+.orbance-btn-secondary {
+  background: #fff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+}
+
+.orbance-btn-secondary:hover {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+#orbance-legacy-booking-open {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+

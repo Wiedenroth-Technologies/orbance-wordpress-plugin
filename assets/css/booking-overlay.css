@@ -1,0 +1,311 @@
+/* Booking-Overlay: Modal für den Ticket-Shop-Buchungsflow. */
+
+.orbance-booking-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: max(1.5rem, env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-right))
+        max(1.5rem, env(safe-area-inset-bottom)) max(1.5rem, env(safe-area-inset-left));
+    box-sizing: border-box;
+}
+
+.orbance-booking-overlay[hidden] {
+    display: none;
+}
+
+.orbance-booking-overlay__backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: rgba(15, 23, 42, 0.72);
+    background-image: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.orbance-booking-overlay__dismiss-glow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    background:
+        radial-gradient(
+            circle 5rem at var(--orbance-dismiss-x, -100px) var(--orbance-dismiss-y, -100px),
+            rgba(220, 38, 38, 0.42),
+            transparent 70%
+        );
+    transition: opacity 0.12s ease;
+}
+
+.orbance-booking-overlay--dismiss-ready {
+    cursor: none;
+}
+
+.orbance-booking-overlay--dismiss-ready .orbance-booking-overlay__dismiss-glow {
+    opacity: 1;
+}
+
+.orbance-booking-overlay--dismiss-ready .orbance-booking-overlay__backdrop {
+    cursor: none;
+}
+
+.orbance-booking-overlay button.orbance-booking-overlay__close {
+    all: unset;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    flex: 0 0 2.75rem;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 9999px;
+    background: #dc2626;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.35);
+    appearance: none;
+    -webkit-appearance: none;
+    line-height: 0;
+    font-size: 0;
+    transition:
+        background-color 0.15s ease,
+        box-shadow 0.15s ease,
+        transform 0.15s ease;
+}
+
+.orbance-booking-overlay button.orbance-booking-overlay__close .orbance-booking-overlay__close-icon {
+    display: block;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.orbance-booking-overlay button.orbance-booking-overlay__close:hover,
+.orbance-booking-overlay button.orbance-booking-overlay__close:focus {
+    background: #b91c1c;
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+    outline: none;
+    transform: scale(1.04);
+}
+
+.orbance-booking-overlay button.orbance-booking-overlay__close:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.55);
+}
+
+.orbance-booking-overlay__close-cursor {
+    position: fixed;
+    z-index: 100002;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 9999px;
+    background: #dc2626;
+    color: #fff;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.35);
+    line-height: 0;
+}
+
+.orbance-booking-overlay__close-cursor .orbance-booking-overlay__close-icon {
+    display: block;
+    flex-shrink: 0;
+}
+
+.orbance-booking-overlay__close-cursor[hidden] {
+    display: none;
+}
+
+.orbance-booking-overlay__dialog-wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    width: min(960px, 100%);
+    max-width: 100%;
+    margin: 0;
+    pointer-events: none;
+}
+
+.orbance-booking-overlay__dialog {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.45);
+    overflow: hidden;
+    box-sizing: border-box;
+    pointer-events: auto;
+}
+
+.orbance-booking-overlay__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex: 0 0 auto;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e2e8f0;
+    background: #fff;
+}
+
+.orbance-booking-overlay__title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #0f172a;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.orbance-booking-overlay__frame-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    overflow: hidden;
+    padding: 0 16px 16px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.orbance-booking-overlay__loader {
+    position: absolute;
+    inset: 0 16px 16px;
+    z-index: 2;
+    min-height: 10rem;
+    background: #fff;
+}
+
+.orbance-booking-overlay__frame-wrap--scroll {
+    overflow: auto;
+}
+
+.orbance-booking-overlay__embed {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 0;
+}
+
+.orbance-booking-overlay__embed iframe {
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+}
+
+.orbance-booking-overlay--v1 .orbance-booking-overlay__dialog {
+    border: 0;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.45);
+}
+
+.orbance-booking-overlay--v1 .orbance-booking-overlay__embed iframe,
+.orbance-booking-overlay--v1 .orbance-embed-iframe {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.orbance-booking-overlay__embed .orbance-embed-badge-wrap {
+    flex: 0 0 auto;
+    margin-bottom: 0;
+}
+
+.orbance-booking-overlay__iframe {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: #fff;
+}
+
+body.orbance-booking-overlay-open {
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .orbance-booking-overlay:not([hidden]) .orbance-booking-overlay__dialog {
+        animation: orbance-booking-overlay-in 0.2s ease-out;
+    }
+}
+
+@keyframes orbance-booking-overlay-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 640px) {
+    .orbance-booking-overlay {
+        padding: 0;
+    }
+
+    .orbance-booking-overlay__dialog-wrap {
+        width: 100%;
+        height: 100%;
+    }
+
+    .orbance-booking-overlay__dialog {
+        width: 100%;
+        height: 100%;
+        max-height: 100%;
+        min-height: 0;
+        border-radius: 0;
+    }
+
+    .orbance-booking-overlay__close-cursor {
+        display: none;
+    }
+}
+
+@media (pointer: coarse) {
+    .orbance-booking-overlay__close-cursor {
+        display: none;
+    }
+
+    .orbance-booking-overlay--dismiss-ready .orbance-booking-overlay__backdrop {
+        cursor: pointer;
+    }
+}

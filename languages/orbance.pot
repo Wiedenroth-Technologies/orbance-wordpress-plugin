@@ -1,0 +1,1596 @@
+# Orbance plugin strings
+# Style Guide: https://de.wordpress.org/team/handbook/polyglots-team/style-guide/
+msgid ""
+msgstr ""
+"Project-Id-Version: Orbance 1.0.8\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/orbance\n"
+"POT-Creation-Date: 2026-10-03 18:40+0000\n"
+"PO-Revision-Date: 2026-10-03 18:40+0000\n"
+"Last-Translator: Wiedenroth Technologies GmbH\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Domain: orbance\n"
+
+#: includes/class-orbance-settings.php:658
+msgid "%1$d of %2$d markers were detected. Check whether the snippet was copied in full."
+msgstr ""
+
+#: includes/class-wt-admin-ui.php:243
+msgid "%d notices"
+msgstr ""
+
+#: includes/class-orbance-plugin.php:1602
+#: includes/class-orbance-router.php:474
+#: includes/class-orbance-router.php:476
+#: templates/event-detail.php:151
+msgid "%d seat left"
+msgid_plural "%d seats left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/admin/settings.php:271
+msgid "(App)"
+msgstr ""
+
+#: templates/admin/settings.php:274
+msgid "(Shop)"
+msgstr ""
+
+#: includes/class-orbance-shortcodes.php:282
+#: templates/event-detail.php:233
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: templates/admin/overview.php:436
+msgid "1 = show language flags on category cards"
+msgstr ""
+
+#: includes/class-wt-admin-ui.php:241
+msgid "1 notice"
+msgstr ""
+
+#: includes/class-orbance-settings.php:1073
+#: includes/class-orbance-settings.php:966
+msgid "1. Scope of processing"
+msgstr ""
+
+#: includes/class-orbance-settings.php:1076
+#: includes/class-orbance-settings.php:969
+msgid "2. Legal basis"
+msgstr ""
+
+#: includes/class-orbance-settings.php:1079
+#: includes/class-orbance-settings.php:972
+msgid "3. Recipients and data processing"
+msgstr ""
+
+#: includes/class-orbance-settings.php:1006
+#: includes/class-orbance-settings.php:1102
+msgid "4. Cookies and embedded content"
+msgstr ""
+
+#: includes/class-orbance-settings.php:1016
+#: includes/class-orbance-settings.php:1109
+msgid "5. Storage period"
+msgstr ""
+
+#: includes/class-orbance-settings.php:1019
+#: includes/class-orbance-settings.php:1112
+msgid "6. Your rights"
+msgstr ""
+
+#: includes/class-orbance-settings.php:1022
+#: includes/class-orbance-settings.php:1115
+msgid "7. Contact"
+msgstr ""
+
+#: includes/class-orbance-settings.php:983
+msgid "A %s is in place between us and Orbance."
+msgstr ""
+
+#: includes/class-wt-admin-ui.php:447
+msgid "A product of"
+msgstr ""
+
+#: includes/class-orbance-plugin.php:1511
+msgid "A single speech or a series of speeches"
+msgstr ""
+
+#: templates/admin/overview.php:385
+msgid "A “Book now” button opens the form in a window."
+msgstr ""
+
+#: includes/class-orbance-api.php:350
+msgid "API error"
+msgstr ""
+
+#: includes/class-orbance-settings.php:631
+msgid "Add the Orbance snippet to your privacy policy and save the page."
+msgstr ""
+
+#: templates/admin/privacy.php:87
+msgid "Add the section to your existing privacy policy (e.g. under “Ticket sales” or “Services used”). When copying, links are kept as clickable HTML – ideal for the WordPress editor."
+msgstr ""
+
+#: templates/admin/overview.php:212
+msgid "Add to menu"
+msgstr ""
+
+#: templates/admin/overview.php:397
+#: templates/admin/overview.php:437
+msgid "Additional CSS class"
+msgstr ""
+
+#: includes/class-orbance-settings.php:543
+#: templates/admin/admin-shell-start.php:25
+msgid "Admin templates are missing or unreadable. Please reinstall the plugin completely."
+msgstr ""
+
+#: templates/admin/overview.php:311
+msgid "After connecting, your events appear on your own website – in your design."
+msgstr ""
+
+#: templates/partials/event-filter-dialog.php:130
+msgid "All"
+msgstr ""
+
+#: templates/partials/event-filter-dialog.php:101
+msgid "All categories"
+msgstr ""
+
+#: templates/admin/overview.php:260
+msgid "All events"
+msgstr ""
+
+#: templates/admin/overview.php:331
+msgid "All published events – good for the menu or as a start page."
+msgstr ""
+
+#: templates/partials/event-filter-dialog.php:64
+msgid "All venues"
+msgstr ""
+
+#: templates/partials/event-filter-dialog.php:172
+msgid "Alphabetical"
+msgstr ""
+
+#: templates/admin/settings.php:122
+msgid "Applied on Orbance pages: event list, event details, booking and catalog."
+msgstr ""
+
+#: templates/partials/event-filter-dialog.php:186
+msgid "Apply"
+msgstr ""
+
+#: includes/class-orbance-router.php:490
+msgid "April"
+msgstr ""
+
+#: templates/admin/overview.php:379
+msgid "As a popup"
+msgstr ""
+
+#: includes/class-orbance-router.php:494
+msgid "August"
+msgstr ""
+
+#: templates/admin/settings.php:187
+msgid "Automatic"
+msgstr ""
+
+#: templates/booking-legacy-notice.php:56
+#: templates/booking-overlay-page.php:38
+msgid "Back to event"
+msgstr ""
+
+#: templates/admin/settings.php:75
+msgid "Banner height on the event page."
+msgstr ""
+
+#: includes/class-orbance-shortcodes.php:194
+#: templates/event-detail.php:172
+#: templates/event-detail.php:179
+msgid "Book now"
+msgstr ""
+
+#: includes/class-orbance-plugin.php:669
+#: includes/class-orbance-router.php:147
+#: includes/class-orbance-router.php:229
+#: includes/class-orbance-router.php:359
+#: includes/class-orbance-shortcodes.php:170
+#: includes/class-orbance-shortcodes.php:225
+#: includes/class-orbance-shortcodes.php:381
+#: templates/booking-inline-page.php:76
+#: templates/booking-legacy-notice.php:24
+#: templates/booking-overlay-page.php:22
+msgid "Booking"
+msgstr ""
+
+#: includes/class-orbance-settings.php:1017
+#: includes/class-orbance-settings.php:1110
+msgid "Booking and invoice data are stored for the statutory retention period and then deleted, unless other legitimate interests require longer storage."
+msgstr ""
+
+#: includes/class-orbance-plugin.php:670
+msgid "Booking complete"
+msgstr ""
+
+#: includes/class-orbance-shortcodes.php:269
+msgid "Booking for this event continues in the main Orbance application."
+msgstr ""
+
+#: templates/booking-legacy-notice.php:40
+msgid "Booking for this event does not take place in this ticket shop, but in the related main application."
+msgstr ""
+
+#: includes/class-orbance-shortcodes.php:265
+msgid "Booking for “%s” continues in the main Orbance application."
+msgstr ""
+
+#: templates/booking-legacy-notice.php:36
+msgid "Booking for “%s” does not take place in this ticket shop, but in the related main application."
+msgstr ""
+
+#: templates/admin/settings.php:144
+msgid "Booking form"
+msgstr ""
+
+#: templates/admin/overview.php:339
+#: templates/admin/settings.php:160
+msgid "Booking page"
+msgstr ""
+
+#: templates/booking-inline-page.php:70
+#: templates/event-detail.php:79
+msgid "Breadcrumb"
+msgstr ""
+
+#: templates/admin/settings.php:380
+msgid "Button text"
+msgstr ""
+
+#: templates/admin/settings.php:37
+msgid "Buttons and highlights. Remove to use the Orbance colors."
+msgstr ""
+
+#: templates/partials/event-filter-dialog.php:168
+msgid "By date"
+msgstr ""
+
+#: templates/partials/event-filter-dialog.php:173
+msgid "By event name from A to Z"
+msgstr ""
+
+#: includes/class-orbance-router.php:460
+#: templates/events-list.php:65
+msgid "Calendar"
+msgstr ""
+
+#: includes/class-orbance-router.php:471
+msgid "Calendar view"
+msgstr ""
+
+#: templates/admin/admin-shell-start.php:93
+msgid "Callback without code or state. Please start the connection again."
+msgstr ""
+
+#: templates/admin/settings.php:368
+msgid "Card background"
+msgstr ""
+
+#: templates/catalog.php:82
+msgid "Categories"
+msgstr ""
+
+#: templates/admin/overview.php:411
+msgid "Categories and events"
+msgstr ""
+
+#: templates/partials/event-filter-dialog.php:99
+msgid "Category"
+msgstr ""
+
+#: templates/admin/overview.php:403
+msgid "Category catalog"
+msgstr ""
+
+#: templates/admin/settings.php:83
+msgid "Center"
+msgstr ""
+
+#: templates/admin/privacy.php:39
+msgid "Check"
+msgstr ""
+
+#: templates/admin/privacy.php:75
+msgid "Check again"
+msgstr ""
+
+#: templates/events-list.php:57
+msgid "Choose view"
+msgstr ""
+
+#: includes/class-wt-admin-ui.php:240
+msgid "Class name copied."
+msgstr ""
+
+#: includes/class-orbance-plugin.php:671
+#: templates/admin/settings.php:297
+#: templates/admin/settings.php:395
+#: templates/partials/event-filter-dialog.php:38
+msgid "Close"
+msgstr ""
+
+#: templates/admin/settings.php:174
+msgid "Color scheme"
+msgstr ""
+
+#: templates/admin/settings.php:136
+msgid "Colors and corner radius for the legacy (v1) booking form. Primary and secondary colors above still apply."
+msgstr ""
+
+#: templates/admin/overview.php:125
+#: templates/admin/overview.php:282
+msgid "Colors, booking form, date format"
+msgstr ""
+
+#: templates/admin/settings.php:63
+msgid "Compact (220 px)"
+msgstr ""
+
+#: includes/class-orbance-plugin.php:1498
+msgid "Concert"
+msgstr ""
+
+#: includes/class-orbance-plugin.php:1494
+msgid "Conference"
+msgstr ""
+
+#: templates/admin/settings.php:228
+msgid "Connect and token exchange. Local example: %s"
+msgstr ""
+
+#: templates/admin/overview.php:69
+msgid "Connect the plugin to Orbance. You can create a free account there if needed – events and bookings then run on your WordPress site."
+msgstr ""
+
+#: templates/admin/overview.php:72
+msgid "Connect with Orbance"
+msgstr ""
+
+#: templates/admin/overview.php:150
+msgid "Connected to %s."
+msgstr ""
+
+#: templates/admin/admin-shell-start.php:81
+msgid "Connected to Orbance."
+msgstr ""
+
+#: templates/admin/overview.php:141
+msgid "Connection"
+msgstr ""
+
+#: templates/admin/overview.php:247
+msgid "Continue setup in Orbance"
+msgstr ""
+
+#: templates/admin/overview.php:371
+#: templates/admin/overview.php:381
+#: templates/admin/overview.php:413
+#: templates/admin/overview.php:423
+msgid "Copy"
+msgstr ""
+
+#: includes/class-orbance-settings.php:251
+msgid "Copy failed – please select the text manually."
+msgstr ""
+
+#: includes/class-orbance-settings.php:665
+msgid "Copy the snippet below into your privacy policy and save the page. Slight adjustments are fine."
+msgstr ""
+
+#: templates/admin/privacy.php:100
+msgid "Copy to clipboard"
+msgstr ""
+
+#: templates/admin/settings.php:430
+msgid "Corner radius"
+msgstr ""
+
+#: templates/admin/overview.php:254
+msgid "Create a new event"
+msgstr ""
+
+#: templates/admin/overview.php:103
+msgid "Create account"
+msgstr ""
+
+#: templates/admin/overview.php:86
+msgid "Create an event, link /events; if you see a 404, save Permalinks"
+msgstr ""
+
+#: templates/admin/overview.php:207
+msgid "Create and publish it in Orbance."
+msgstr ""
+
+#: templates/admin/overview.php:206
+#: templates/admin/overview.php:253
+msgid "Create event"
+msgstr ""
+
+#: templates/admin/settings.php:268
+msgid "Currently used:"
+msgstr ""
+
+#: templates/admin/settings.php:112
+msgid "Custom CSS"
+msgstr ""
+
+#: includes/class-orbance-settings.php:505
+msgid "DPA"
+msgstr ""
+
+#: templates/admin/settings.php:179
+msgid "Dark"
+msgstr ""
+
+#: templates/admin/overview.php:239
+msgid "Dashboard"
+msgstr ""
+
+#: templates/admin/settings.php:88
+msgid "Date format"
+msgstr ""
+
+#: templates/event-detail.php:106
+msgid "Dates"
+msgstr ""
+
+#: includes/class-orbance-router.php:465
+msgid "Day"
+msgstr ""
+
+#: includes/class-orbance-router.php:498
+msgid "December"
+msgstr ""
+
+#: templates/admin/settings.php:154
+msgid "Dedicated booking page"
+msgstr ""
+
+#: templates/admin/settings.php:65
+msgid "Default (320 px)"
+msgstr ""
+
+#: templates/event-detail.php:99
+#: templates/admin/settings.php:102
+msgid "Description"
+msgstr ""
+
+#: templates/admin/settings.php:318
+msgid "Description headings (H2)"
+msgstr ""
+
+#: templates/admin/settings.php:319
+msgid "Description headings (H3)"
+msgstr ""
+
+#: templates/admin/overview.php:336
+msgid "Description, dates, map and booking button for a single event."
+msgstr ""
+
+#: templates/admin/privacy.php:51
+msgid "Detected: %1$d / %2$d markers"
+msgstr ""
+
+#: templates/admin/settings.php:198
+msgid "Development"
+msgstr ""
+
+#: templates/admin/settings.php:201
+msgid "Development mode"
+msgstr ""
+
+#: templates/admin/overview.php:155
+msgid "Development mode active"
+msgstr ""
+
+#: templates/admin/admin-shell-start.php:78
+msgid "Development mode turned off."
+msgstr ""
+
+#: templates/admin/overview.php:185
+msgid "Disconnect"
+msgstr ""
+
+#: templates/admin/admin-shell-start.php:84
+msgid "Disconnected."
+msgstr ""
+
+#: templates/admin/overview.php:118
+msgid "Documentation and guides"
+msgstr ""
+
+#: templates/admin/settings.php:357
+#: templates/admin/settings.php:451
+msgid "Done"
+msgstr ""
+
+#: templates/partials/event-filter-dialog.php:169
+msgid "Earliest events first"
+msgstr ""
+
+#: includes/class-orbance-admin-bar.php:92
+msgid "Edit in Orbance"
+msgstr ""
+
+#: templates/admin/privacy.php:61
+msgid "Edit privacy policy"
+msgstr ""
+
+#: includes/class-orbance-plugin.php:1491
+msgid "Educational event with lectures and discussions"
+msgstr ""
+
+#: templates/admin/settings.php:207
+msgid "Enable development mode"
+msgstr ""
+
+#: includes/class-orbance-plugin.php:1376
+#: templates/admin/settings.php:189
+msgid "English"
+msgstr ""
+
+#: templates/admin/settings.php:94
+msgid "English (Jun 11, 2026, 4:00 PM)"
+msgstr ""
+
+#: includes/class-orbance-router.php:372
+msgid "Event"
+msgstr ""
+
+#: templates/admin/overview.php:85
+msgid "Event and menu"
+msgstr ""
+
+#: templates/admin/settings.php:313
+msgid "Event card title (H2)"
+msgstr ""
+
+#: templates/partials/event-filter-dialog.php:80
+msgid "Event date"
+msgstr ""
+
+#: templates/admin/overview.php:334
+msgid "Event detail page"
+msgstr ""
+
+#: templates/admin/settings.php:79
+msgid "Event header alignment"
+msgstr ""
+
+#: templates/admin/settings.php:58
+msgid "Event header height"
+msgstr ""
+
+#: templates/admin/overview.php:261
+msgid "Event list in Orbance"
+msgstr ""
+
+#: templates/admin/overview.php:391
+msgid "Event name in the URL (required)"
+msgstr ""
+
+#: templates/partials/event-filter-dialog.php:57
+msgid "Event name …"
+msgstr ""
+
+#: includes/class-orbance-shortcodes.php:100
+msgid "Event not found."
+msgstr ""
+
+#: templates/admin/settings.php:315
+msgid "Event page"
+msgstr ""
+
+#: templates/admin/settings.php:21
+msgid "Event pages"
+msgstr ""
+
+#: templates/admin/settings.php:316
+msgid "Event title (H1)"
+msgstr ""
+
+#: templates/partials/event-filter-dialog.php:62
+msgid "Event venue"
+msgstr ""
+
+#: includes/class-orbance-router.php:300
+#: includes/class-orbance-router.php:467
+#: includes/class-orbance-shortcodes.php:389
+#: templates/booking-inline-page.php:71
+#: templates/event-detail.php:80
+msgid "Events"
+msgstr ""
+
+#: templates/events-list.php:48
+msgid "Events by %s"
+msgstr ""
+
+#: includes/class-orbance-router.php:272
+#: includes/class-orbance-shortcodes.php:329
+msgid "Events could not be loaded. Please check the connection."
+msgstr ""
+
+#: includes/class-orbance-router.php:275
+msgid "Events could not be loaded. The shop rejected the token. For beta, the shop URL must be https://{provider}.beta.shop.orbance.com — reconnect or set that URL in development mode."
+msgstr ""
+
+#: includes/class-orbance-admin-bar.php:57
+msgid "Events in Orbance"
+msgstr ""
+
+#: templates/admin/settings.php:311
+msgid "Events list"
+msgstr ""
+
+#: templates/admin/overview.php:329
+msgid "Events overview"
+msgstr ""
+
+#: includes/class-orbance-router.php:281
+msgid "Events unavailable"
+msgstr ""
+
+#: templates/admin/overview.php:318
+msgid "Example URLs are based on your next published event:"
+msgstr ""
+
+#: includes/class-orbance-plugin.php:1518
+msgid "Exhibition"
+msgstr ""
+
+#: includes/class-orbance-plugin.php:1503
+msgid "Exhibition for companies and products"
+msgstr ""
+
+#: includes/class-orbance-shortcodes.php:258
+#: templates/booking-legacy-notice.php:29
+msgid "External booking form"
+msgstr ""
+
+#: includes/class-orbance-router.php:488
+msgid "February"
+msgstr ""
+
+#: templates/catalog.php:64
+#: templates/catalog.php:65
+#: templates/events-list.php:76
+#: templates/events-list.php:77
+msgid "Filter & sort"
+msgstr ""
+
+#: templates/partials/event-filter-dialog.php:36
+msgid "Filter and sort the event list."
+msgstr ""
+
+#: templates/partials/event-filter-dialog.php:47
+msgid "Filters"
+msgstr ""
+
+#: templates/partials/event-filter-dialog.php:35
+msgid "Filters & sorting"
+msgstr ""
+
+#: templates/admin/settings.php:108
+msgid "Font sizes for headings on /events and event pages. Fields show the plugin CSS defaults."
+msgstr ""
+
+#: templates/admin/settings.php:400
+msgid "Form appearance"
+msgstr ""
+
+#: templates/admin/overview.php:369
+msgid "Form on the page"
+msgstr ""
+
+#: includes/class-orbance-plugin.php:1515
+msgid "Formal evening event with dinner"
+msgstr ""
+
+#: includes/class-orbance-router.php:482
+msgid "Fri"
+msgstr ""
+
+#: templates/partials/event-filter-dialog.php:83
+msgid "From"
+msgstr ""
+
+#: includes/class-orbance-plugin.php:1514
+msgid "Gala / Banquet"
+msgstr ""
+
+#: includes/class-orbance-plugin.php:1385
+#: templates/admin/settings.php:188
+msgid "German"
+msgstr ""
+
+#: templates/admin/settings.php:91
+msgid "German (11.06.2026, 16:00)"
+msgstr ""
+
+#: templates/event-detail.php:231
+msgid "Go to online room"
+msgstr ""
+
+#: templates/admin/overview.php:375
+msgid "Guests fill in the form right on this page."
+msgstr ""
+
+#: templates/admin/overview.php:433
+msgid "Heading above the cards (optional)"
+msgstr ""
+
+#: templates/admin/overview.php:435
+msgid "Heading above the event list (default: Events)"
+msgstr ""
+
+#: templates/admin/settings.php:294
+#: templates/admin/settings.php:99
+msgid "Headline sizes"
+msgstr ""
+
+#: templates/admin/overview.php:117
+#: templates/admin/overview.php:267
+msgid "Help"
+msgstr ""
+
+#: templates/admin/overview.php:268
+msgid "Help articles for your organization"
+msgstr ""
+
+#: templates/admin/settings.php:144
+msgid "How the booking form opens on the event page. After payment, visitors return to your site."
+msgstr ""
+
+#: templates/admin/settings.php:93
+msgid "ISO (2026-06-11 16:00)"
+msgstr ""
+
+#: templates/admin/overview.php:357
+msgid "If a page is missing: go to Settings → Permalinks and click Save once."
+msgstr ""
+
+#: templates/catalog-event.php:133
+#: templates/catalog-event.php:137
+msgid "Info & registration"
+msgstr ""
+
+#: includes/class-orbance-plugin.php:1507
+msgid "Interactive, hands-on learning session"
+msgstr ""
+
+#: templates/admin/admin-shell-start.php:91
+msgid "Invalid security token (state). Please start the connection again."
+msgstr ""
+
+#: includes/class-orbance-router.php:487
+msgid "January"
+msgstr ""
+
+#: includes/class-orbance-router.php:493
+msgid "July"
+msgstr ""
+
+#: includes/class-orbance-router.php:492
+msgid "June"
+msgstr ""
+
+#: templates/admin/settings.php:184
+msgid "Language"
+msgstr ""
+
+#: templates/admin/overview.php:188
+#: templates/admin/settings.php:280
+msgid "Leave development mode"
+msgstr ""
+
+#: includes/class-orbance-plugin.php:1510
+msgid "Lecture"
+msgstr ""
+
+#: templates/admin/settings.php:82
+msgid "Left"
+msgstr ""
+
+#: templates/admin/settings.php:127
+#: templates/admin/settings.php:392
+msgid "Legacy settings"
+msgstr ""
+
+#: includes/class-wt-admin-ui.php:428
+msgid "Legal"
+msgstr ""
+
+#: includes/class-orbance-settings.php:502
+msgid "Legal notice"
+msgstr ""
+
+#: templates/admin/settings.php:178
+msgid "Light"
+msgstr ""
+
+#: templates/admin/overview.php:434
+msgid "Line under the heading (optional)"
+msgstr ""
+
+#: templates/admin/overview.php:213
+msgid "Link /events in your WordPress menu."
+msgstr ""
+
+#: includes/class-orbance-plugin.php:672
+#: includes/class-orbance-router.php:461
+msgid "Loading…"
+msgstr ""
+
+#: templates/admin/settings.php:64
+msgid "Low (280 px)"
+msgstr ""
+
+#: includes/class-orbance-router.php:459
+#: templates/events-list.php:62
+msgid "Map"
+msgstr ""
+
+#: includes/class-orbance-router.php:468
+#: templates/events-list.php:161
+msgid "Map of venues"
+msgstr ""
+
+#: templates/event-detail.php:199
+msgid "Map: %s"
+msgstr ""
+
+#: includes/class-orbance-router.php:489
+msgid "March"
+msgstr ""
+
+#: includes/class-orbance-router.php:491
+msgid "May"
+msgstr ""
+
+#: includes/class-orbance-router.php:478
+msgid "Mon"
+msgstr ""
+
+#: includes/class-orbance-router.php:463
+msgid "Month"
+msgstr ""
+
+#: templates/admin/overview.php:110
+msgid "More about Orbance"
+msgstr ""
+
+#: templates/admin/overview.php:389
+#: templates/admin/overview.php:431
+msgid "More options"
+msgstr ""
+
+#: includes/class-orbance-plugin.php:1495
+msgid "Multi-day professional event with various tracks"
+msgstr ""
+
+#: includes/class-orbance-plugin.php:1499
+msgid "Music event with live performance"
+msgstr ""
+
+#: includes/class-orbance-router.php:470
+msgid "Next"
+msgstr ""
+
+#: templates/admin/overview.php:195
+msgid "Next steps"
+msgstr ""
+
+#: includes/class-orbance-router.php:462
+#: templates/catalog.php:79
+#: templates/events-list.php:91
+msgid "No events found."
+msgstr ""
+
+#: includes/class-orbance-plugin.php:719
+#: templates/catalog.php:111
+#: templates/events-list.php:94
+msgid "No events match these filters."
+msgstr ""
+
+#: includes/class-orbance-settings.php:613
+msgid "No privacy policy found."
+msgstr ""
+
+#: templates/admin/overview.php:323
+msgid "No published event found yet — placeholder URLs are shown. Real examples appear once an event is published in Orbance."
+msgstr ""
+
+#: templates/admin/privacy.php:82
+msgid "Note"
+msgstr ""
+
+#: templates/admin/settings.php:263
+msgid "Note: entries in wp-config.php (ORBANCE_API_BASE / ORBANCE_SHOP_BASE_FALLBACK) override these fields."
+msgstr ""
+
+#: includes/class-orbance-router.php:497
+msgid "November"
+msgstr ""
+
+#: includes/class-orbance-router.php:496
+msgid "October"
+msgstr ""
+
+#: templates/admin/overview.php:223
+msgid "On event pages you can jump to Orbance from the WordPress admin bar. Tip: turn on two-factor login for admins."
+msgstr ""
+
+#: includes/class-orbance-shortcodes.php:627
+msgid "Online"
+msgstr ""
+
+#: templates/event-detail.php:224
+msgid "Online event"
+msgstr ""
+
+#: templates/admin/settings.php:169
+msgid "Only for the separate booking page: show the event image above the form."
+msgstr ""
+
+#: templates/admin/overview.php:231
+#: templates/admin/overview.php:95
+msgid "Open Orbance"
+msgstr ""
+
+#: templates/admin/privacy.php:71
+msgid "Open WordPress privacy settings"
+msgstr ""
+
+#: includes/class-orbance-shortcodes.php:280
+msgid "Open booking form"
+msgstr ""
+
+#: templates/booking-legacy-notice.php:52
+msgid "Open in a new tab now"
+msgstr ""
+
+#: templates/booking-overlay-page.php:33
+msgid "Opening booking…"
+msgstr ""
+
+#: includes/class-orbance-admin-bar.php:97
+msgid "Opens event editing in Orbance (sign-in may be required)"
+msgstr ""
+
+#: templates/admin/overview.php:199
+#: templates/admin/overview.php:54
+msgid "Opens in a new tab"
+msgstr ""
+
+#: includes/class-orbance-settings.php:999
+msgid "Operator of the Orbance platform: %s"
+msgstr ""
+
+#: includes/class-orbance-settings.php:1098
+msgid "Operator of the Orbance platform: Wiedenroth Technologies GmbH – %s"
+msgstr ""
+
+#: templates/admin/overview.php:427
+msgid "Optional flags show the language of events in each category (off by default)."
+msgstr ""
+
+#: templates/admin/settings.php:54
+msgid "Optional, e.g. for frames. Remove to use the Orbance colors."
+msgstr ""
+
+#: includes/class-orbance-settings.php:135
+#: includes/class-orbance-settings.php:136
+#: includes/class-orbance-settings.php:146
+#: includes/class-orbance-settings.php:147
+#: templates/admin/admin-shell-start.php:54
+#: templates/admin/admin-shell-start.php:66
+msgid "Orbance"
+msgstr ""
+
+#: templates/admin/settings.php:214
+msgid "Orbance app (Connect/API)"
+msgstr ""
+
+#: includes/class-orbance-settings.php:986
+msgid "Orbance data processing agreement (DPA)"
+msgstr ""
+
+#: includes/class-orbance-settings.php:1088
+msgid "Orbance data processing agreement (DPA): %s"
+msgstr ""
+
+#: includes/class-orbance-settings.php:1033
+msgid "Orbance legal notice"
+msgstr ""
+
+#: includes/class-orbance-settings.php:1030
+#: includes/class-orbance-settings.php:1123
+msgid "Orbance legal notice (platform): %s"
+msgstr ""
+
+#: includes/class-orbance-settings.php:651
+msgid "Orbance notice found in the privacy policy."
+msgstr ""
+
+#: includes/class-orbance-settings.php:664
+msgid "Orbance notice is missing from the privacy policy."
+msgstr ""
+
+#: includes/class-orbance-settings.php:655
+msgid "Orbance notice only partly found."
+msgstr ""
+
+#: includes/class-orbance-settings.php:1012
+#: includes/class-orbance-settings.php:994
+msgid "Orbance privacy policy"
+msgstr ""
+
+#: includes/class-orbance-settings.php:1093
+msgid "Orbance privacy policy: %s"
+msgstr ""
+
+#: templates/admin/overview.php:81
+msgid "Organization"
+msgstr ""
+
+#: includes/class-orbance-plugin.php:1522
+msgid "Other"
+msgstr ""
+
+#: includes/class-orbance-plugin.php:1523
+msgid "Other type of event"
+msgstr ""
+
+#: templates/admin/settings.php:151
+msgid "Overlay (modal on the page)"
+msgstr ""
+
+#: templates/admin/settings.php:304
+msgid "Override other styles"
+msgstr ""
+
+#: includes/class-orbance-router.php:458
+#: templates/admin/admin-shell-start.php:32
+#: templates/events-list.php:59
+msgid "Overview"
+msgstr ""
+
+#: templates/admin/overview.php:240
+msgid "Overview of your organization"
+msgstr ""
+
+#: templates/admin/settings.php:372
+msgid "Page background"
+msgstr ""
+
+#: templates/admin/settings.php:312
+msgid "Page title (H1)"
+msgstr ""
+
+#: templates/admin/overview.php:311
+msgid "Pages and URLs"
+msgstr ""
+
+#: templates/admin/settings.php:295
+msgid "Pixel sizes from the plugin CSS (16px base). Title fields show the desktop size."
+msgstr ""
+
+#: templates/booking-legacy-notice.php:47
+msgid "Please open the external booking form with the button. It opens in a new tab."
+msgstr ""
+
+#: includes/class-orbance-shortcodes.php:77
+msgid "Please provide an event slug, e.g. [orbance_booking slug=\"my-event\"]."
+msgstr ""
+
+#: templates/admin/overview.php:124
+#: templates/admin/overview.php:281
+msgid "Plugin settings"
+msgstr ""
+
+#: templates/admin/settings.php:198
+msgid "Points the public API, iframes and Connect at local or staging URLs. For tests only – disable in production."
+msgstr ""
+
+#: templates/admin/overview.php:396
+msgid "Preselected date"
+msgstr ""
+
+#: templates/admin/settings.php:147
+msgid "Presentation"
+msgstr ""
+
+#: includes/class-orbance-plugin.php:1519
+msgid "Presentation of art or objects"
+msgstr ""
+
+#: includes/class-orbance-router.php:469
+msgid "Previous"
+msgstr ""
+
+#: templates/admin/settings.php:24
+msgid "Primary color"
+msgstr ""
+
+#: includes/class-orbance-settings.php:164
+#: includes/class-orbance-settings.php:165
+#: includes/class-orbance-settings.php:503
+#: templates/admin/admin-shell-start.php:40
+#: templates/admin/overview.php:131
+#: templates/admin/overview.php:288
+msgid "Privacy"
+msgstr ""
+
+#: includes/class-orbance-settings.php:1059
+#: includes/class-orbance-settings.php:953
+msgid "Privacy notice for ticket sales via Orbance"
+msgstr ""
+
+#: includes/class-orbance-settings.php:991
+msgid "Privacy policy of Orbance as platform operator: %s"
+msgstr ""
+
+#: templates/admin/privacy.php:106
+msgid "Privacy snippet"
+msgstr ""
+
+#: includes/class-orbance-settings.php:1077
+#: includes/class-orbance-settings.php:970
+msgid "Processing takes place to carry out pre-contractual measures and to fulfill the ticket purchase contract (Art. 6(1)(b) GDPR) and, where required, to protect legitimate interests in secure, functioning ticket sales (Art. 6(1)(f) GDPR)."
+msgstr ""
+
+#: templates/admin/settings.php:250
+msgid "Public API and booking iframe. Local example: %s"
+msgstr ""
+
+#: templates/admin/overview.php:219
+msgid "Put the booking form on any page."
+msgstr ""
+
+#: templates/admin/overview.php:361
+msgid "Put the booking form on any page. Click a snippet to copy it."
+msgstr ""
+
+#: templates/admin/overview.php:90
+msgid "Recommendation: enable two-factor authentication (2FA) for WordPress administrators."
+msgstr ""
+
+#: templates/admin/overview.php:104
+msgid "Register for free and create an organization"
+msgstr ""
+
+#: templates/admin/settings.php:35
+#: templates/admin/settings.php:425
+#: templates/admin/settings.php:52
+msgid "Remove"
+msgstr ""
+
+#: templates/partials/event-filter-dialog.php:179
+msgid "Reset"
+msgstr ""
+
+#: includes/class-orbance-router.php:483
+msgid "Sat"
+msgstr ""
+
+#: templates/admin/settings.php:287
+msgid "Save settings"
+msgstr ""
+
+#: templates/admin/settings.php:41
+msgid "Secondary color"
+msgstr ""
+
+#: templates/admin/settings.php:317
+msgid "Section titles (H2)"
+msgstr ""
+
+#: orbance.php
+msgid "Sell tickets and take registrations on your WordPress site. Start for free."
+msgstr ""
+
+#: includes/class-orbance-plugin.php:1490
+msgid "Seminar"
+msgstr ""
+
+#: includes/class-orbance-router.php:495
+msgid "September"
+msgstr ""
+
+#: includes/class-orbance-settings.php:614
+msgid "Set a privacy policy page under Settings → Privacy or create a page with the permalink “privacy”."
+msgstr ""
+
+#: templates/admin/settings.php:106
+msgid "Set headline sizes"
+msgstr ""
+
+#: templates/admin/settings.php:134
+msgid "Set legacy settings"
+msgstr ""
+
+#: includes/class-orbance-settings.php:155
+#: includes/class-orbance-settings.php:156
+#: templates/admin/admin-shell-start.php:36
+msgid "Settings"
+msgstr ""
+
+#: includes/class-orbance-settings.php:469
+msgid "Settings saved."
+msgstr ""
+
+#: templates/admin/overview.php:246
+#: templates/admin/overview.php:69
+msgid "Setup guide"
+msgstr ""
+
+#: templates/admin/overview.php:167
+#: templates/admin/overview.php:181
+msgid "Shop"
+msgstr ""
+
+#: includes/class-orbance-api.php:63
+msgid "Shop URL is missing."
+msgstr ""
+
+#: templates/admin/overview.php:218
+#: templates/admin/overview.php:361
+msgid "Shortcode"
+msgstr ""
+
+#: templates/admin/overview.php:403
+msgid "Show categories as cards and events as an accordion on any page."
+msgstr ""
+
+#: templates/admin/settings.php:166
+msgid "Show event header (banner with title)"
+msgstr ""
+
+#: templates/admin/overview.php:393
+msgid "Show the event image in the form (usually off)"
+msgstr ""
+
+#: templates/admin/overview.php:77
+msgid "Sign in or create an account"
+msgstr ""
+
+#: includes/class-orbance-shortcodes.php:104
+msgid "Slug: %s"
+msgstr ""
+
+#: includes/class-orbance-plugin.php:1599
+#: includes/class-orbance-router.php:472
+#: templates/event-detail.php:144
+msgid "Sold out"
+msgstr ""
+
+#: templates/partials/event-filter-dialog.php:50
+msgid "Sort"
+msgstr ""
+
+#: templates/partials/event-filter-dialog.php:166
+msgid "Sort order"
+msgstr ""
+
+#: includes/class-orbance-router.php:484
+msgid "Sun"
+msgstr ""
+
+#: templates/admin/overview.php:274
+msgid "Support"
+msgstr ""
+
+#: templates/admin/overview.php:275
+msgid "Support tickets"
+msgstr ""
+
+#: templates/admin/settings.php:177
+msgid "System"
+msgstr ""
+
+#: templates/admin/settings.php:66
+msgid "Tall (400 px)"
+msgstr ""
+
+#: includes/class-orbance-settings.php:504
+msgid "Terms"
+msgstr ""
+
+#: templates/admin/settings.php:376
+msgid "Text color"
+msgstr ""
+
+#: templates/admin/privacy.php:110
+msgid "Text copied."
+msgstr ""
+
+#: templates/partials/event-filter-dialog.php:56
+msgid "Text search"
+msgstr ""
+
+#: templates/admin/privacy.php:98
+msgid "Text snippet"
+msgstr ""
+
+#: templates/admin/overview.php:132
+#: templates/admin/overview.php:289
+msgid "Text snippet for your privacy policy"
+msgstr ""
+
+#: includes/class-orbance-settings.php:250
+msgid "Text with links has been copied."
+msgstr ""
+
+#: includes/class-orbance-router.php:144
+#: includes/class-orbance-shortcodes.php:165
+#: includes/class-orbance-shortcodes.php:218
+msgid "The booking URL could not be created."
+msgstr ""
+
+#: includes/class-orbance-shortcodes.php:91
+msgid "The booking form requires an Orbance connection."
+msgstr ""
+
+#: templates/admin/overview.php:341
+msgid "The booking form – as a popup or on its own page (see Settings)."
+msgstr ""
+
+#: includes/class-orbance-settings.php:1082
+#: includes/class-orbance-settings.php:975
+msgid "The collected booking data is transferred to %1$s as part of ticket sales and processed via the Orbance platform (hosting, payments, ticket shop). Ticket shop: %2$s"
+msgstr ""
+
+#: templates/admin/admin-shell-start.php:89
+msgid "The connection failed (code exchange). Please try again."
+msgstr ""
+
+#: templates/admin/admin-shell-start.php:95
+msgid "The connection failed. Please try again."
+msgstr ""
+
+#: includes/class-orbance-settings.php:1025
+#: includes/class-orbance-settings.php:1118
+msgid "The controller for data processing in connection with ticket sales on our website is %s. Please see our legal notice for contact details."
+msgstr ""
+
+#: includes/class-orbance-router.php:255
+msgid "The external form opened in a new tab."
+msgstr ""
+
+#: templates/admin/privacy.php:84
+msgid "The following text is a non-binding snippet and is not legal advice. Adapt it to your website, organizer and actual data processing. Have the privacy policy legally reviewed if needed."
+msgstr ""
+
+#: includes/class-orbance-settings.php:1069
+#: includes/class-orbance-settings.php:962
+msgid "The organizer or provider of the ticket system is %s."
+msgstr ""
+
+#: includes/class-orbance-settings.php:1105
+msgid "The plugin embeds Orbance ticket shop content via iframe or overlay. Technically necessary cookies or similar storage may be set to enable sessions, carts or payments. Details: %s"
+msgstr ""
+
+#: includes/class-orbance-settings.php:1009
+msgid "The plugin embeds Orbance ticket shop content via iframe or overlay. Technically necessary cookies or similar storage may be set to enable sessions, carts or payments. Please also see the %s."
+msgstr ""
+
+#: includes/class-orbance-settings.php:630
+msgid "The privacy policy is empty."
+msgstr ""
+
+#: includes/class-orbance-settings.php:652
+msgid "The snippet (or a slight variation) is present on the privacy page."
+msgstr ""
+
+#: includes/class-orbance-shortcodes.php:320
+#: includes/class-orbance-shortcodes.php:84
+msgid "The ticket shop is not connected yet."
+msgstr ""
+
+#: includes/class-orbance-router.php:109
+#: includes/class-orbance-router.php:73
+msgid "The ticket shop is not connected yet. Please connect it in the Orbance plugin."
+msgstr ""
+
+#: includes/class-orbance-api.php:74
+msgid "The ticket shop is not connected."
+msgstr ""
+
+#: templates/admin/settings.php:21
+msgid "These colors apply to your event pages. Leave empty to use the colors from Orbance."
+msgstr ""
+
+#: templates/admin/settings.php:393
+msgid "These values are passed to the v1 booking form as URL parameters. Empty fields keep the form defaults. Primary and secondary colors stay as set above."
+msgstr ""
+
+#: templates/admin/overview.php:417
+msgid "Three category cards per row. Click a card to filter events; click again to show all."
+msgstr ""
+
+#: includes/class-orbance-router.php:481
+msgid "Thu"
+msgstr ""
+
+#: templates/admin/settings.php:236
+msgid "Ticket shop (iframe and API)"
+msgstr ""
+
+#: includes/class-orbance-router.php:110
+#: includes/class-orbance-router.php:74
+msgid "Ticket shop not connected"
+msgstr ""
+
+#: templates/event-detail.php:128
+msgid "Tickets"
+msgstr ""
+
+#: includes/class-wt-admin-ui.php:292
+msgid "Tip:"
+msgstr ""
+
+#: templates/admin/overview.php:356
+msgid "Tip: add /events to your menu. Each event has its own page – you’ll find the link on the event in Orbance."
+msgstr ""
+
+#: templates/admin/privacy.php:91
+msgid "Tip: after connecting to Orbance, the organizer name and shop URL are added to the text automatically."
+msgstr ""
+
+#: templates/partials/event-filter-dialog.php:89
+msgid "To"
+msgstr ""
+
+#: includes/class-orbance-router.php:466
+msgid "Today"
+msgstr ""
+
+#: includes/class-orbance-plugin.php:1502
+msgid "Trade show"
+msgstr ""
+
+#: includes/class-orbance-router.php:479
+msgid "Tue"
+msgstr ""
+
+#: templates/event-detail.php:188
+msgid "Venue"
+msgstr ""
+
+#: templates/admin/settings.php:67
+msgid "Very tall (480 px)"
+msgstr ""
+
+#: templates/admin/privacy.php:66
+msgid "View page"
+msgstr ""
+
+#: includes/class-orbance-settings.php:1063
+#: includes/class-orbance-settings.php:956
+msgid "We use the WordPress plugin “Orbance” on our website %1$s (%2$s) to display events and sell tickets."
+msgstr ""
+
+#: templates/admin/overview.php:111
+msgid "Website, features and pricing"
+msgstr ""
+
+#: includes/class-orbance-router.php:480
+msgid "Wed"
+msgstr ""
+
+#: includes/class-orbance-router.php:464
+msgid "Week"
+msgstr ""
+
+#: templates/admin/settings.php:307
+msgid "When enabled, these sizes take precedence over theme and plugin CSS."
+msgstr ""
+
+#: includes/class-orbance-settings.php:1074
+#: includes/class-orbance-settings.php:967
+msgid "When our event pages are opened (e.g. /events, /event/{slug}), event content (text, images, dates, prices) is loaded from Orbance servers and embedded into our website. When tickets are booked, personal data is collected in the booking form (e.g. name, email address, invoice address if applicable, and other booking details) and processed via the Orbance platform to complete the booking."
+msgstr ""
+
+#: includes/class-orbance-settings.php:1002
+msgid "Wiedenroth Technologies GmbH"
+msgstr ""
+
+#: templates/admin/overview.php:421
+msgid "With language flags"
+msgstr ""
+
+#: includes/class-wt-admin-ui.php:171
+msgid "WordPress notices"
+msgstr ""
+
+#: templates/admin/settings.php:92
+msgid "WordPress settings"
+msgstr ""
+
+#: includes/class-orbance-plugin.php:1506
+msgid "Workshop"
+msgstr ""
+
+#: includes/class-orbance-connect.php:176
+#: includes/class-orbance-connect.php:63
+#: includes/class-orbance-connect.php:88
+#: includes/class-orbance-settings.php:118
+#: includes/class-orbance-settings.php:534
+msgid "You do not have permission."
+msgstr ""
+
+#: includes/class-orbance-settings.php:1020
+#: includes/class-orbance-settings.php:1113
+msgid "You have the right to access, rectification, erasure, restriction of processing, data portability and to object to processing. You may lodge a complaint with a data protection supervisory authority."
+msgstr ""
+
+#: templates/admin/overview.php:174
+msgid "Your own shop address:"
+msgstr ""
+
+#: includes/class-orbance-settings.php:1051
+#: includes/class-orbance-settings.php:799
+#: includes/class-orbance-settings.php:945
+msgid "[Name of the organizer / ticket provider]"
+msgstr ""
+
+#: includes/class-orbance-settings.php:1084
+#: includes/class-orbance-settings.php:947
+msgid "[Shop URL after connecting to Orbance]"
+msgstr ""
+
+#: templates/admin/overview.php:392
+msgid "form = on the page, overlay = popup"
+msgstr ""
+
+#: templates/admin/overview.php:78
+msgid "if needed, directly in the Orbance window"
+msgstr ""
+
+#: templates/admin/overview.php:82
+msgid "set up once, then connect the plugin"
+msgstr ""
+
+#: templates/admin/settings.php:99
+msgid "Event text"
+msgstr ""
+
+#: templates/admin/settings.php:102
+msgid "No preview text"
+msgstr ""
+
+#: templates/admin/settings.php:104
+msgid "Short description, otherwise description"
+msgstr ""
+
+#: templates/admin/settings.php:105
+msgid "Short description only"
+msgstr ""
+
+#: templates/admin/settings.php:107
+msgid "Shown on the event list, event pages, and in the category catalog. No preview text hides it. Short description only stays empty when none is set."
+msgstr ""
+
+#: templates/admin/settings.php:111
+msgid "Event text length"
+msgstr ""
+
+#: templates/admin/settings.php:122
+msgid "Maximum characters on the event list, event pages, and in the catalog. 160 is the default. 0 does not shorten the text."
+msgstr ""
